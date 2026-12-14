@@ -14,18 +14,11 @@ def Day01():
     heap: list[tuple[str, int]] = []
     for key in counts:
         val = counts[key]
-        heappush(heap, (-val, key))
-
-    print(heap)
-
-    top_3 = []
-    for i in range(3):
-        top_3.append(heappop(heap))
-
-    print(top_3)
+        heappush(heap, (-val, key))  # pyright: ignore[reportArgumentType]
 
     key = 1
-    for count, val in top_3:
+    for i in range(3):
+        _, val = heappop(heap)
         key *= int(val)
 
     return key

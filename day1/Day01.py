@@ -2,7 +2,15 @@ from collections import defaultdict
 from heapq import heappop, heappush
 
 
-def Day01():
+def getHeapValue(type: str, val: int, key: str) -> tuple[int, str]:
+    if type == "min":
+        return (val, key)
+    if type == "max":
+        return (-val, key)
+    raise ValueError("Invalid Input. Please enter min or max.")
+
+
+def Day01(type: str):
     with open("input.txt", "r") as f:
         lines = f.readlines()
         f.close()
@@ -14,7 +22,9 @@ def Day01():
     heap: list[tuple[str, int]] = []
     for key in counts:
         val = counts[key]
-        heappush(heap, (-val, key))  # pyright: ignore[reportArgumentType]
+        heappush(
+            heap, getHeapValue(type, val, key)  # pyright: ignore[reportArgumentType]
+        )
 
     key = 1
     for i in range(3):
@@ -22,8 +32,3 @@ def Day01():
         key *= int(val)
 
     return key
-
-
-if __name__ == "__main__":
-    key = Day01()
-    print(key)
